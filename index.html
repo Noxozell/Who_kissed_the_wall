@@ -1,0 +1,410 @@
+ <!-- Is my first project. I'm still learning --> 
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> ✡️Who kissed the wall?✡️✡️</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+   body {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800; 
+  background-color: #ffffff;
+  color: #202122;
+  line-height: 1.6;
+  padding: 30px 20px;
+ }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid #a2a9b1;
+      margin-bottom: 20px;
+      padding-bottom: 5px;
+    }
+
+    header h1 {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 1.8rem;
+      font-weight: normal;
+      color: #000000;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      color: #54595d;
+      margin-top: 5px;
+      font-style: italic;
+    }
+
+    .search-wrap {
+      margin-bottom: 30px;
+      display: flex;
+      gap: 5px;
+    }
+
+    .search-wrap input {
+      padding: 6px 8px;
+      font-size: 0.9rem;
+      font-family: sans-serif;
+      border: 1px solid #a2a9b1;
+      background-color: #fff;
+      color: #000;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .search-wrap input:focus {
+      border-color: #3366cc;
+      outline: none;
+    }
+
+    .search-wrap button {
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      font-family: sans-serif;
+      background-color: #f8f9fa;
+      color: #202122;
+      border: 1px solid #a2a9b1;
+      cursor: pointer;
+    }
+
+    .search-wrap button:hover {
+      background-color: #ffffff;
+      border-color: #72777d;
+    }
+
+    .search-wrap button:active {
+      background-color: #dee2e6;
+    }
+
+    #result {
+      margin-top: 20px;
+    }
+
+  
+    .infobox {
+      border: 1px solid #a2a9b1;
+      border-spacing: 3px;
+      background-color: #f8f9fa;
+      color: #202122;
+      margin: 0 0 1em 1em;
+      padding: 0.2em;
+      float: right;
+      clear: right;
+      width: 22em;
+      font-size: 88%;
+      line-height: 1.5em;
+    }
+
+    .infobox-title {
+      font-size: 125%;
+      font-weight: bold;
+      text-align: center;
+      background-color: #cedff2;
+      padding: 0.2em 0.4em;
+    }
+
+    .infobox-image-wrapper {
+      text-align: center;
+      padding: 0.4em 0;
+      background: #ffffff;
+      border: 1px solid #a2a9b1;
+    }
+
+    .infobox-photo {
+      max-width: 100%;
+      height: auto;
+      max-height: 250px;
+      display: inline-block;
+    }
+
+    .infobox-placeholder {
+      font-size: 4rem;
+      padding: 10px 0;
+      background: #f8f9fa;
+    }
+
+    .infobox table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 5px;
+    }
+
+    .infobox th {
+      text-align: left;
+      vertical-align: top;
+      width: 35%;
+      padding: 4px;
+      font-weight: bold;
+    }
+
+    .infobox td {
+      vertical-align: top;
+      padding: 4px;
+    }
+
+    .article-text {
+      margin-right: 24em;
+    }
+
+    .article-text h2 {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 1.5rem;
+      font-weight: normal;
+      border-bottom: 1px solid #a2a9b1;
+      margin: 15px 0 10px 0;
+      padding-bottom: 2px;
+    }
+
+    .not-found {
+      color: #d33;
+      font-size: 0.95rem;
+      margin-top: 15px;
+      padding: 10px;
+      border: 1px dashed #a2a9b1;
+      background-color: #fffbfb;
+      max-width: 500px;
+    }
+
+    @media (max-width: 600px) {
+      .infobox {
+        float: none;
+        width: 100%;
+        margin: 0 0 20px 0;
+      }
+      .article-text {
+        margin-right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Who kissed the wall?</h1>
+  </header>
+
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="Search for a name (example: Matteo Salvini)" autocomplete="off" />
+    <button onclick="cerca()">Search</button>
+  </div>
+
+  <div id="result"></div>
+</div>
+
+<script>
+  const persone = [
+    {
+      nome:    "Benjamin Netanyahu",
+      image:   "https://i.imgur.com/poQkaKC.jpeg",
+      Goy:      "✡️✡️",
+      Day:      "September 14, 2025",
+      City:     "Jerusalem Israel / Palestine",
+    },
+    {
+      nome:    "Ron DeSantis",
+      image:   "https://i.imgur.com/rbB0Z49.png",
+      Goy:      "✡️✡️",
+      Day:     "May 31, 2019",
+      Città:   "Jerusalem Israel / Palestine",
+    },
+
+    {
+      nome:    "Mike Pompeo",
+      image:   "https://i.imgur.com/SydZp7j.jpeg",
+      Goy:    "✡️✡️",
+      Day:     "March 21, 2019",
+      City:    "Jerusalem Israel / Palestine",
+
+    },
+      {
+      nome:    "Mike Pence",
+      image:   "https://i.imgur.com/FlOMWwI.jpeg",
+      Goy:    "✡️✡️",
+      Day:     "January 2018",
+      City:    "Jerusalem Israel / Palestine",
+
+    },
+
+
+     {
+      nome:    "Vladimir Putin",
+      image:   "https://collive.com/wp-content/uploads/photos/2012/06/nf_E-03_55730.jpg",
+      Goy:    "✡️✡️",
+      Day:     "26 June 2012 or April 2005 ",
+      City:    "Jerusalem Israel / Palestine",
+
+    },
+
+
+     {
+      nome:    "Lionel Messi",
+      image:   "https://pbs.twimg.com/media/BQ0SbZ4CEAAK7kM.jpg",
+      Goy:    "✡️✡️",
+      Day:     "August 2013",
+      City:    "Jerusalem Israel / Palestine",
+
+    },
+
+     {
+      nome:    "Donald Trump",
+      image:   "https://i.imgur.com/riMhYqm.jpeg",
+      Goy:    "✡️✡️",
+      Day:     "March 21, 2019",
+      City:    "Jerusalem Israel / Palestine",
+
+    },
+     {
+      nome:    "Nikki Haley ",
+      image:   "https://i.imgur.com/IZslyKP.png",
+      Goy:    "✡️✡️",
+      Day:     "June 26, 2019",
+      City:    "Jerusalem Israel / Palestine",
+
+    },
+       {
+      nome:    "Bill Clinton ",
+      image:   "https://i.imgur.com/HfO3CeJ.jpeg",
+      Goy:      "✡️✡️",
+      Day:     "July 23, 2015",
+      City:    "Jerusalem Israel / Palestine",
+
+    },
+    
+
+         {
+      nome:    "Mitt Romney",
+      image:   "https://i.imgur.com/ExpzNWK.jpeg",
+      Goy:      "✡️✡️",
+      Day:     "July 29, 2015",
+      City:    "Jerusalem Israel / Palestine",
+
+    },
+    
+
+
+
+          {
+      nome:    "Barack Obama",
+      image:   "https://i.guim.co.uk/img/static/sys-images/Guardian/Pix/pictures/2008/07/24/obama1.jpg?width=700&dpr=1&s=none&crop=none",
+      Goy:      "✡️✡️",
+      Day:     "July 24, 2008",
+      City:    "Jerusalem Israel / Palestine",
+
+    },
+    
+
+    
+          {
+      nome:    "George W. Bush ",
+      image:   "https://i.imgur.com/AWDSuEH.jpeg",
+      Goy:      "✡️✡️",
+      Day:     "15:46, 1 October 2007",
+      City:    "Jerusalem Israel / Palestine",
+
+    },
+
+      
+          {
+      nome:    "Emmanuel Macron",
+      image:   "https://cdn.i24news.tv/uploads/a9/a4/3d/5d/e3/69/6b/b4/a2/a7/54/04/0c/4b/35/99/a9a43d5de3696bb4a2a754040c4b3599.jpeg?width=750&type=webp",
+      Goy:      "✡️✡️",
+      Day:     "January 22, 2020",
+      City:    "Jerusalem Israel / Palestine",
+
+    },
+
+          {
+      nome:    "Matteo Salvini ",
+      image:   "https://www.repstatic.it/content/localirep/img/rep/2018/12/11/224642805-486e39d5-94cb-4c00-8b8c-4d74c5e9f560.jpg",
+      Goy:      "✡️✡️",
+      Day:     "December 11, 2018",
+      City:    "Jerusalem Israel / Palestine",
+
+    },
+
+
+            {
+      nome:    "Ignazio La Russa",
+      image:   "https://www.secoloditalia.it/files/2023/03/la_russa_israele.jpg",
+      Goy:      "✡️✡️",
+      Day:     "March 7, 2023",
+      City:    "Jerusalem Israel / Palestine",
+
+    },
+
+
+
+
+
+  ];
+
+  const CAMPI_NASCOSTI = new Set(["nome", "image", "emoji"]);
+
+  function normalizza(str) {
+    return str.trim().toLowerCase().replace(/\s+/g, " ");
+  }
+
+  function cerca() {
+    const query    = document.getElementById("searchInput").value;
+    const risultato = document.getElementById("result");
+
+    if (!query.trim()) { risultato.innerHTML = ""; return; }
+
+    const trovato = persone.find(p => normalizza(p.nome) === normalizza(query));
+
+    if (trovato) {
+      const imageHTML = trovato.image
+        ? `<img class="infobox-photo" src="${trovato.image}" alt="image  ${trovato.nome}" />`
+        : `<div class="infobox-placeholder">${trovato.emoji || ""}</div>`;
+
+      const infoRowsHTML = Object.entries(trovato)
+        .filter(([key]) => !CAMPI_NASCOSTI.has(key))
+        .map(([key, val]) => `
+          <tr>
+            <th>${key}</th>
+            <td>${val}</td>
+          </tr>
+        `).join("");
+
+      risultato.innerHTML = `
+        <div class="infobox">
+          <div class="infobox-title">${trovato.nome}</div>
+          <div class="infobox-image-wrapper">${imageHTML}</div>
+          <table>
+            <tbody>
+              ${infoRowsHTML}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="article-text">
+          <h2>${trovato.nome}</h2>
+          <p>The term Goy (in the Hebrew context) means Jew.
+The term goyim (also in the Hebrew context) means non-believer.
+This website is for entertainment purposes ONLY; it is not intended to foment hatred..</p>
+        
+      `;
+    } else {
+      risultato.innerHTML = `
+        <div class="not-found">
+          <strong>Error :</strong>  <em>"${query}"</em> Was not found. If you want to add it, send an email to this address "goyim19429s@proton.me" you must upload the photo and source. If possible, please also send the date.
+        </div>
+      `;
+    }
+  }
+
+  document.getElementById("searchInput").addEventListener("keydown", e => {
+    if (e.key === "Enter") cerca();
+  });
+</script>
+
+</body>
+</html>
